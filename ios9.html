@@ -5320,7 +5320,7 @@ function _syncPull() {
           _t18 = _context23.v;
           SYNC = {
             state: "err",
-            msg: "接続できません"
+            msg: "接続できません（" + (_t18 && _t18.message || _t18) + "）"
           };
         case 4:
           refreshSyncBadge();
@@ -5336,6 +5336,13 @@ function refreshSyncBadge() {
   if (!el) return;
   el.innerHTML = "";
   el.append(ce("span", "syncdot" + (SYNC.state === "ok" ? " ok" : SYNC.state === "err" ? " err" : "")), document.createTextNode(SYNC.msg));
+  if (SYNC.state === "err" && syncOn()) {
+    var a = ce("a", null, "Googleへの接続を確認");
+    a.href = CFG.endpoint;
+    a.target = "_blank";
+    a.style.cssText = "display:inline-block;margin-left:10px;padding:8px 14px;border:1px solid var(--gold);border-radius:8px;color:var(--gold);text-decoration:none";
+    el.append(a);
+  }
 }
 function openResult() {
   var a = settle(S);
