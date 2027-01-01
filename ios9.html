@@ -4798,7 +4798,7 @@ function syncPush(_x10) {
 }
 function _syncPush() {
   _syncPush = _asyncToGenerator(_regenerator().m(function _callee16(rec) {
-    var p, _t11;
+    var viaForm, p, _t11;
     return _regenerator().w(function (_context16) {
       while (1) switch (_context16.p = _context16.n) {
         case 0:
@@ -4814,15 +4814,14 @@ function _syncPush() {
             msg: "送信中"
           };
           _context16.n = 2;
-          return syncCall({
-            action: "append",
-            record: rec
-          });
+          return syncAppend(rec);
         case 2:
+          viaForm = _context16.v;
           SYNC = {
             state: "ok",
-            msg: "シートに保存しました"
+            msg: viaForm ? "シートへ送信しました（到着はシートで確認）" : "シートに保存しました"
           };
+          if (viaForm) keepOnce(rec.gid);
           _context16.n = 4;
           break;
         case 3:
@@ -4851,7 +4850,7 @@ function syncFlush() {
 }
 function _syncFlush() {
   _syncFlush = _asyncToGenerator(_regenerator().m(function _callee17() {
-    var p, left, _iterator2, _step2, _loop4, _t13;
+    var p, left, _iterator2, _step2, _loop4, _t14;
     return _regenerator().w(function (_context18) {
       while (1) switch (_context18.p = _context18.n) {
         case 0:
@@ -4872,7 +4871,7 @@ function _syncFlush() {
           _iterator2 = _createForOfIteratorHelper(p);
           _context18.p = 3;
           _loop4 = _regenerator().m(function _loop4() {
-            var gid, rec, _t12;
+            var gid, rec, _t12, _t13;
             return _regenerator().w(function (_context17) {
               while (1) switch (_context17.p = _context17.n) {
                 case 0:
@@ -4888,21 +4887,31 @@ function _syncFlush() {
                 case 1:
                   _context17.p = 1;
                   _context17.n = 2;
-                  return syncCall({
-                    action: "append",
-                    record: rec
-                  });
+                  return syncAppend(rec);
                 case 2:
-                  _context17.n = 4;
-                  break;
-                case 3:
-                  _context17.p = 3;
                   _t12 = _context17.v;
+                  if (!_t12) {
+                    _context17.n = 3;
+                    break;
+                  }
+                  _t12 = keepOnce(gid, true);
+                case 3:
+                  if (!_t12) {
+                    _context17.n = 4;
+                    break;
+                  }
                   left.push(gid);
                 case 4:
+                  _context17.n = 6;
+                  break;
+                case 5:
+                  _context17.p = 5;
+                  _t13 = _context17.v;
+                  left.push(gid);
+                case 6:
                   return _context17.a(2);
               }
-            }, _loop4, null, [[1, 3]]);
+            }, _loop4, null, [[1, 5]]);
           });
           _iterator2.s();
         case 4:
@@ -4925,8 +4934,8 @@ function _syncFlush() {
           break;
         case 8:
           _context18.p = 8;
-          _t13 = _context18.v;
-          _iterator2.e(_t13);
+          _t14 = _context18.v;
+          _iterator2.e(_t14);
         case 9:
           _context18.p = 9;
           _iterator2.f();
@@ -4965,7 +4974,7 @@ function pushSettings() {
 }
 function _pushSettings() {
   _pushSettings = _asyncToGenerator(_regenerator().m(function _callee18() {
-    var _t14;
+    var _t15;
     return _regenerator().w(function (_context19) {
       while (1) switch (_context19.p = _context19.n) {
         case 0:
@@ -4987,7 +4996,7 @@ function _pushSettings() {
           break;
         case 3:
           _context19.p = 3;
-          _t14 = _context19.v;
+          _t15 = _context19.v;
         case 4:
           return _context19.a(2);
       }
@@ -5007,7 +5016,7 @@ function syncDeleteRec(_x11) {
 }
 function _syncDeleteRec() {
   _syncDeleteRec = _asyncToGenerator(_regenerator().m(function _callee19(gid) {
-    var j, _t15;
+    var j, _t16;
     return _regenerator().w(function (_context20) {
       while (1) switch (_context20.p = _context20.n) {
         case 0:
@@ -5028,7 +5037,7 @@ function _syncDeleteRec() {
           return _context20.a(2, !!j.ok);
         case 3:
           _context20.p = 3;
-          _t15 = _context20.v;
+          _t16 = _context20.v;
           return _context20.a(2, false);
       }
     }, _callee19, null, [[1, 3]]);
@@ -5057,7 +5066,7 @@ function pushSettled() {
 }
 function _pushSettled() {
   _pushSettled = _asyncToGenerator(_regenerator().m(function _callee20() {
-    var _t16;
+    var _t17;
     return _regenerator().w(function (_context21) {
       while (1) switch (_context21.p = _context21.n) {
         case 0:
@@ -5082,7 +5091,7 @@ function _pushSettled() {
           break;
         case 3:
           _context21.p = 3;
-          _t16 = _context21.v;
+          _t17 = _context21.v;
         case 4:
           return _context21.a(2);
       }
@@ -5228,7 +5237,7 @@ function syncState() {
 }
 function _syncState() {
   _syncState = _asyncToGenerator(_regenerator().m(function _callee21() {
-    var j, st, _t17;
+    var j, st, _t18;
     return _regenerator().w(function (_context22) {
       while (1) switch (_context22.p = _context22.n) {
         case 0:
@@ -5254,7 +5263,7 @@ function _syncState() {
           break;
         case 3:
           _context22.p = 3;
-          _t17 = _context22.v;
+          _t18 = _context22.v;
         case 4:
           return _context22.a(2);
       }
@@ -5267,7 +5276,7 @@ function syncPull() {
 }
 function _syncPull() {
   _syncPull = _asyncToGenerator(_regenerator().m(function _callee22() {
-    var j, seen, n, _t18;
+    var j, seen, n, _t19;
     return _regenerator().w(function (_context23) {
       while (1) switch (_context23.p = _context23.n) {
         case 0:
@@ -5317,10 +5326,10 @@ function _syncPull() {
           break;
         case 3:
           _context23.p = 3;
-          _t18 = _context23.v;
+          _t19 = _context23.v;
           SYNC = {
             state: "err",
-            msg: "接続できません（" + (_t18 && _t18.message || _t18) + "）"
+            msg: "接続できません（" + (_t19 && _t19.message || _t19) + "）"
           };
         case 4:
           refreshSyncBadge();
@@ -6802,6 +6811,96 @@ if (syncOn()) {
 }
 if (false) {
   navigator.serviceWorker.register("sw.js")["catch"](function () {});
+}
+function keepOnce(gid, flush) {
+  var c = LS.get("jt2.formSent", {});
+  c[gid] = (c[gid] || 0) + 1;
+  LS.set("jt2.formSent", c);
+  if (flush) return c[gid] < 2;
+  var p = LS.get(K.p, []);
+  if (!p.includes(gid)) {
+    p.push(gid);
+    LS.set(K.p, p);
+  }
+}
+function syncAppend(_x12) {
+  return _syncAppend.apply(this, arguments);
+}
+function _syncAppend() {
+  _syncAppend = _asyncToGenerator(_regenerator().m(function _callee23(rec) {
+    var _t20;
+    return _regenerator().w(function (_context24) {
+      while (1) switch (_context24.p = _context24.n) {
+        case 0:
+          _context24.p = 0;
+          _context24.n = 1;
+          return syncCall({
+            action: "append",
+            record: rec
+          });
+        case 1:
+          return _context24.a(2, false);
+        case 2:
+          _context24.p = 2;
+          _t20 = _context24.v;
+          if (!(!/Network request failed/.test(String(_t20 && _t20.message)) || navigator.onLine === false)) {
+            _context24.n = 3;
+            break;
+          }
+          throw _t20;
+        case 3:
+          _context24.n = 4;
+          return formPost({
+            key: CFG.key,
+            action: "append",
+            record: rec
+          });
+        case 4:
+          return _context24.a(2, true);
+      }
+    }, _callee23, null, [[0, 2]]);
+  }));
+  return _syncAppend.apply(this, arguments);
+}
+function formPost(o) {
+  return new Promise(function (ok, ng) {
+    var n = "jtf" + uid(),
+      fr = ce("iframe"),
+      f = ce("form"),
+      i = ce("input");
+    fr.name = n;
+    fr.style.cssText = "position:absolute;width:1px;height:1px;left:-99px;border:0";
+    document.body.append(fr);
+    var body = JSON.stringify(o).replace(/[^\x20-\x7e]/g, function (c) {
+      return "\\u" + ("000" + c.charCodeAt(0).toString(16)).slice(-4);
+    });
+    f.method = "POST";
+    f.action = CFG.endpoint;
+    f.enctype = "text/plain";
+    f.target = n;
+    f.style.display = "none";
+    i.type = "hidden";
+    i.name = body.slice(0, -1) + ',"_":"';
+    i.value = '"}';
+    f.append(i);
+    document.body.append(f);
+    var t = setTimeout(function () {
+      fr.remove();
+      f.remove();
+      ng(new Error("Network request failed"));
+    }, 30000);
+    setTimeout(function () {
+      fr.onload = function () {
+        clearTimeout(t);
+        setTimeout(function () {
+          fr.remove();
+          f.remove();
+          ok();
+        }, 300);
+      };
+      f.submit();
+    }, 50);
+  });
 }
 </script>
 </body>
