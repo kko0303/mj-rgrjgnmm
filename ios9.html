@@ -3031,7 +3031,7 @@ function speak(t, opt) {
     u.lang = "ja-JP";
     u.rate = opt && opt.rate || 1.05;
     if (opt && opt.pitch) u.pitch = opt.pitch;
-    speechSynthesis.cancel();
+    if (speechSynthesis.speaking) speechSynthesis.cancel();
     speechSynthesis.speak(u);
   } catch (e) {}
 }
@@ -3354,13 +3354,17 @@ function toggleRiichi(i) {
     S.pts[i] -= 1000;
     S.kyotaku++;
     S.st[i].riichi++;
-    setTimeout(function () {
-      return playVoice(voiceOf(S.names[i]), S.names[i]);
-    }, 60);
+    pv = i;
   }
   saveGame();
   render();
+  if (pv !== null) {
+    var v = pv;
+    pv = null;
+    playVoice(voiceOf(S.names[v]), S.names[v]);
+  }
 }
+var pv = null;
 function doUndo() {
   if (!undo.length) return;
   S = JSON.parse(undo.pop());
@@ -6928,6 +6932,19 @@ function formPost(o) {
     }, 50);
   });
 }
+var sndOK = false;
+document.addEventListener("touchend", function () {
+  if (sndOK) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    var b = AC.createBufferSource();
+    b.buffer = AC.createBuffer(1, 1, 22050);
+    b.connect(AC.destination);
+    b.start(0);
+    if (AC.resume) AC.resume();
+    sndOK = true;
+  } catch (e) {}
+}, true);
 </script>
 </body>
 </html>
